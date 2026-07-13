@@ -1,0 +1,31 @@
+const mongoose = require('mongoose');
+const profileSchema = new mongoose.Schema({
+  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, unique: true },
+  branch: { type: String, default: '' },
+  cgpa: { type: String, default: '' },
+  passYear: { type: String, default: '' },
+  rollNumber: { type: String, default: '' },
+  semesterCGPA: { sem1: { type: String, default: '' }, sem2: { type: String, default: '' }, sem3: { type: String, default: '' }, sem4: { type: String, default: '' }, sem5: { type: String, default: '' }, sem6: { type: String, default: '' }, sem7: { type: String, default: '' }, sem8: { type: String, default: '' } },
+  tenthMarks: { percentage: { type: String, default: '' }, board: { type: String, default: '' }, yearOfPassing: { type: String, default: '' }, schoolName: { type: String, default: '' } },
+  twelfthMarks: { percentage: { type: String, default: '' }, board: { type: String, default: '' }, yearOfPassing: { type: String, default: '' }, schoolName: { type: String, default: '' } },
+  diploma: { percentage: { type: String, default: '' }, branch: { type: String, default: '' }, yearOfPassing: { type: String, default: '' }, collegeName: { type: String, default: '' } },
+  dateOfBirth: { type: String, default: '' },
+  gender: { type: String, enum: ['', 'Male', 'Female', 'Other'], default: '' },
+  phoneNumber: { type: String, default: '' },
+  address: { street: { type: String, default: '' }, city: { type: String, default: '' }, state: { type: String, default: '' }, pincode: { type: String, default: '' } },
+  fatherName: { type: String, default: '' },
+  fatherOccupation: { type: String, default: '' },
+  fatherPhone: { type: String, default: '' },
+  fatherEmail: { type: String, default: '' },
+  motherName: { type: String, default: '' },
+  motherOccupation: { type: String, default: '' },
+  motherPhone: { type: String, default: '' },
+  skills: { type: [String], default: [] },
+  projects: { type: [String], default: [] },
+  resumeFile: { type: String, default: '' },
+  linkedinLink: { type: String, default: '' },
+  githubLink: { type: String, default: '' },
+  portfolioLink: { type: String, default: '' },
+}, { timestamps: true });
+profileSchema.index({ user: 1 });
+module.exports = mongoose.model('Profile', profileSchema);

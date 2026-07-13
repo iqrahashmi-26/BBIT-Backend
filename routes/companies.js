@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const { createCompany, getCompanies, getAllCompanies, getCompanyById, updateCompany, deleteCompany, closeCompany, reopenCompany } = require('../controllers/companyController');
+const { protect, adminOnly } = require('../middleware/auth');
+const { uploadCompanyLogo } = require('../middleware/upload');
+router.get('/', protect, getCompanies);
+router.get('/all', protect, adminOnly, getAllCompanies);
+router.get('/:id', protect, getCompanyById);
+router.post('/', protect, adminOnly, uploadCompanyLogo, createCompany);
+router.put('/:id', protect, adminOnly, uploadCompanyLogo, updateCompany);
+router.delete('/:id', protect, adminOnly, deleteCompany);
+router.put('/:id/close', protect, adminOnly, closeCompany);
+router.put('/:id/reopen', protect, adminOnly, reopenCompany);
+module.exports = router;

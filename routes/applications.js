@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { apply, getMyApplications, getCompanyApplications, getAllApplications, updateStatus, getStats } = require('../controllers/applicationController');
+const { protect, adminOnly, studentOnly } = require('../middleware/auth');
+router.post('/', protect, studentOnly, apply);
+router.get('/my', protect, studentOnly, getMyApplications);
+router.get('/all', protect, adminOnly, getAllApplications);
+router.get('/stats', protect, adminOnly, getStats);
+router.get('/company/:companyId', protect, adminOnly, getCompanyApplications);
+router.put('/:id/status', protect, adminOnly, updateStatus);
+module.exports = router;

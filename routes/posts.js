@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const { createPost, getFeed, getMyPosts, getPendingPosts, getApprovedPosts, getRejectedPosts, updatePostStatus, deletePost, getAllPosts } = require('../controllers/postController');
+const { protect, adminOnly, studentOnly } = require('../middleware/auth');
+router.post('/', protect, studentOnly, createPost);
+router.get('/feed', protect, getFeed);
+router.get('/my-posts', protect, studentOnly, getMyPosts);
+router.get('/pending', protect, adminOnly, getPendingPosts);
+router.get('/approved', protect, adminOnly, getApprovedPosts);
+router.get('/rejected', protect, adminOnly, getRejectedPosts);
+router.get('/all', protect, adminOnly, getAllPosts);
+router.put('/:id/status', protect, adminOnly, updatePostStatus);
+router.delete('/:id', protect, deletePost);
+module.exports = router;

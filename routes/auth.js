@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const { signup, login, getMe, uploadProfilePicture, deleteProfilePicture } = require('../controllers/authController');
+const { protect } = require('../middleware/auth');
+const { uploadProfilePicture: uploadPPMiddleware } = require('../middleware/upload');
+router.post('/signup', signup);
+router.post('/login', login);
+router.get('/me', protect, getMe);
+router.post('/upload-profile-picture', protect, uploadPPMiddleware, uploadProfilePicture);
+router.delete('/profile-picture', protect, deleteProfilePicture);
+module.exports = router;
